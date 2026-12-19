@@ -1,0 +1,37 @@
+
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # List all Files in the Directory
+      - name: Run a one-line script
+        run: ls -la
+
+      - name: Run a multi-line script
+        run: |
+          if [ ! -f README.md ];
+            echo "README.md Doesnt Exist"
+            exit 1
+          elif [ ! -f prices.csv ];
+            echo "prices.csv Doesnt Exist"
+            exit 1
+          else;
+            echo "Success"
+          fi
+
+      - name: Run a multi-line script
+        run: echo "FarmConnect build passed"
